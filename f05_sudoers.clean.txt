@@ -1,0 +1,14 @@
+# A sudoers file written carefully
+
+Defaults env_reset
+Defaults use_pty
+Defaults logfile="/var/log/sudo.log"
+
+User_Alias ADMINS = alice, bob
+Cmnd_Alias PKG = /usr/bin/apt update, /usr/bin/apt upgrade
+
+root ALL=(ALL:ALL) ALL
+%sudo ALL=(ALL:ALL) ALL
+ADMINS ALL = (root) PKG
+deploy ALL=(root) NOPASSWD: /usr/local/bin/deploy-app
+backup ALL=(root) /usr/bin/rsync -a /srv/data /backup/data

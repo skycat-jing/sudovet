@@ -1,0 +1,17 @@
+# /etc/sudoers example with the usual problems
+
+Defaults env_reset
+Defaults !requiretty
+Defaults lecture=never
+Defaults targetpw optional
+
+User_Alias ADMINS = alice, bob
+Cmnd_Alias PKG = /usr/bin/apt, /usr/bin/apt-get
+
+root ALL=(ALL:ALL) ALL
+%sudo ALL=(ALL:ALL) ALL
+ADMINS ALL = (ALL) NOPASSWD: ALL
+deploy ALL=(root) NOPASSWD: /usr/bin/systemctl restart app, /usr/bin/chmod 777 /srv/app/*
+ops ALL=(ALL) /usr/bin/vim, /usr/bin/sudoedit /etc/app/*.conf
+backup ALL=(ALL) /usr/bin/tar -czf /backup/*.tar.gz /srv
+monitor ALL=(ALL) /usr/bin/journalctl -u app
